@@ -149,7 +149,6 @@ export function SiteReportsView() {
           <TabsHighlight
             transition={highlightSpring}
             className="rounded-xl bg-white shadow-xs"
-            containerClassName="w-full"
           >
             <TabsList className="flex gap-1 rounded-2xl bg-[#ebf0f5] p-1">
               <TabsHighlightItem value="form" className="flex-1">

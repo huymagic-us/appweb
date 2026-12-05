@@ -166,122 +166,128 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
         fade={{ initialOpacity: 0, opacity: 1 }}
         className="grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4"
       >
-        <motion.button
-          type="button"
-          whileTap={{ transform: `scale(${scale.choice})` }}
-          transition={choiceSpring}
-          onClick={() => onNavigate("projects")}
-          className="swiss-card focus-ring flex min-h-[120px] cursor-pointer flex-col justify-between rounded-2xl p-5 text-left transition-shadow hover:shadow-md"
-        >
-          <div className="flex w-full items-center justify-between">
-            <span className="text-xs font-semibold text-slate-600">
-              Công trình chạy
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 text-[#0266b4]">
-              <Building2 className="h-4 w-4" aria-hidden={true} />
-            </span>
-          </div>
-          <p className="font-tech mt-2 text-3xl font-bold tabular-nums text-[#053b64]">
-            <CountingNumber
-              number={activeProjects.length}
-              padStart
-              transition={numberSpring}
-            />
-          </p>
-          <p className="mt-1 flex items-center gap-1 text-xs text-slate-600">
-            {!permissions.canEditConstruction && (
-              <Lock className="h-3.5 w-3.5 text-slate-500" aria-hidden={true} />
-            )}
-            {permissions.canEditConstruction
-              ? "Quy chuẩn 9 giai đoạn"
-              : "Chế độ chỉ xem"}
-          </p>
-        </motion.button>
-
-        {(currentUser.role === "ADMIN" || currentUser.role === "SALES") && (
+        {[
           <motion.button
+            key="kpi-projects"
             type="button"
             whileTap={{ transform: `scale(${scale.choice})` }}
             transition={choiceSpring}
-            onClick={() => onNavigate("crm")}
+            onClick={() => onNavigate("projects")}
             className="swiss-card focus-ring flex min-h-[120px] cursor-pointer flex-col justify-between rounded-2xl p-5 text-left transition-shadow hover:shadow-md"
           >
             <div className="flex w-full items-center justify-between">
               <span className="text-xs font-semibold text-slate-600">
-                Khách tư vấn
+                Công trình chạy
               </span>
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 text-[#0266b4]">
-                <Users className="h-4 w-4" aria-hidden={true} />
+                <Building2 className="h-4 w-4" aria-hidden={true} />
               </span>
             </div>
             <p className="font-tech mt-2 text-3xl font-bold tabular-nums text-[#053b64]">
               <CountingNumber
-                number={openLeads.length}
+                number={activeProjects.length}
                 padStart
                 transition={numberSpring}
               />
             </p>
-            <p className="mt-1 text-xs text-slate-600">
-              {interactions.length} nhật ký cuộc gọi
+            <p className="mt-1 flex items-center gap-1 text-xs text-slate-600">
+              {!permissions.canEditConstruction && (
+                <Lock className="h-3.5 w-3.5 text-slate-500" aria-hidden={true} />
+              )}
+              {permissions.canEditConstruction
+                ? "Quy chuẩn 9 giai đoạn"
+                : "Chế độ chỉ xem"}
             </p>
-          </motion.button>
-        )}
+          </motion.button>,
 
-        {(currentUser.role === "ADMIN" ||
+          currentUser.role === "ADMIN" || currentUser.role === "SALES" ? (
+            <motion.button
+              key="kpi-crm"
+              type="button"
+              whileTap={{ transform: `scale(${scale.choice})` }}
+              transition={choiceSpring}
+              onClick={() => onNavigate("crm")}
+              className="swiss-card focus-ring flex min-h-[120px] cursor-pointer flex-col justify-between rounded-2xl p-5 text-left transition-shadow hover:shadow-md"
+            >
+              <div className="flex w-full items-center justify-between">
+                <span className="text-xs font-semibold text-slate-600">
+                  Khách tư vấn
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 text-[#0266b4]">
+                  <Users className="h-4 w-4" aria-hidden={true} />
+                </span>
+              </div>
+              <p className="font-tech mt-2 text-3xl font-bold tabular-nums text-[#053b64]">
+                <CountingNumber
+                  number={openLeads.length}
+                  padStart
+                  transition={numberSpring}
+                />
+              </p>
+              <p className="mt-1 text-xs text-slate-600">
+                {interactions.length} nhật ký cuộc gọi
+              </p>
+            </motion.button>
+          ) : null,
+
+          currentUser.role === "ADMIN" ||
           currentUser.role === "ENGINEER" ||
-          currentUser.role === "SITE_TEAM") && (
+          currentUser.role === "SITE_TEAM" ? (
+            <motion.button
+              key="kpi-reports"
+              type="button"
+              whileTap={{ transform: `scale(${scale.choice})` }}
+              transition={choiceSpring}
+              onClick={() => onNavigate("reports")}
+              className="swiss-card focus-ring flex min-h-[120px] cursor-pointer flex-col justify-between rounded-2xl p-5 text-left transition-shadow hover:shadow-md"
+            >
+              <div className="flex w-full items-center justify-between">
+                <span className="text-xs font-semibold text-slate-600">
+                  Chờ phê duyệt
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-[#b45309]">
+                  <Camera className="h-4 w-4" aria-hidden={true} />
+                </span>
+              </div>
+              <p className="font-tech mt-2 text-3xl font-bold tabular-nums text-[#053b64]">
+                <CountingNumber
+                  number={pendingReports.length}
+                  padStart
+                  transition={numberSpring}
+                />
+              </p>
+              <p className="mt-1 text-xs text-slate-600">
+                Tổng {reports.length} báo cáo ảnh
+              </p>
+            </motion.button>
+          ) : null,
+
           <motion.button
+            key="kpi-tasks"
             type="button"
             whileTap={{ transform: `scale(${scale.choice})` }}
             transition={choiceSpring}
-            onClick={() => onNavigate("reports")}
+            onClick={() => onNavigate("projects")}
             className="swiss-card focus-ring flex min-h-[120px] cursor-pointer flex-col justify-between rounded-2xl p-5 text-left transition-shadow hover:shadow-md"
           >
             <div className="flex w-full items-center justify-between">
               <span className="text-xs font-semibold text-slate-600">
-                Chờ phê duyệt
+                Việc ưu tiên
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-[#b45309]">
-                <Camera className="h-4 w-4" aria-hidden={true} />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-[#053b64]">
+                <ClipboardList className="h-4 w-4" aria-hidden={true} />
               </span>
             </div>
             <p className="font-tech mt-2 text-3xl font-bold tabular-nums text-[#053b64]">
               <CountingNumber
-                number={pendingReports.length}
+                number={myTasks.length}
                 padStart
                 transition={numberSpring}
               />
             </p>
-            <p className="mt-1 text-xs text-slate-600">
-              Tổng {reports.length} báo cáo ảnh
-            </p>
-          </motion.button>
-        )}
-
-        <motion.button
-          type="button"
-          whileTap={{ transform: `scale(${scale.choice})` }}
-          transition={choiceSpring}
-          onClick={() => onNavigate("projects")}
-          className="swiss-card focus-ring flex min-h-[120px] cursor-pointer flex-col justify-between rounded-2xl p-5 text-left transition-shadow hover:shadow-md"
-        >
-          <div className="flex w-full items-center justify-between">
-            <span className="text-xs font-semibold text-slate-600">
-              Việc ưu tiên
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-[#053b64]">
-              <ClipboardList className="h-4 w-4" aria-hidden={true} />
-            </span>
-          </div>
-          <p className="font-tech mt-2 text-3xl font-bold tabular-nums text-[#053b64]">
-            <CountingNumber
-              number={myTasks.length}
-              padStart
-              transition={numberSpring}
-            />
-          </p>
-          <p className="mt-1 text-xs text-slate-600">Hạng mục đang mở</p>
-        </motion.button>
+            <p className="mt-1 text-xs text-slate-600">Hạng mục đang mở</p>
+          </motion.button>,
+        ].filter((el): el is React.ReactElement => el !== null)}
       </Effects>
 
       {/* Tiến độ công trình + Nhật ký mới */}

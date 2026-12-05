@@ -706,7 +706,6 @@ export function ProjectsView({ initialProjectId }: ProjectsViewProps) {
           <TabsHighlight
             transition={highlightSpring}
             className="rounded-xl bg-white shadow-xs ring-1 ring-slate-200/70"
-            containerClassName="w-full"
           >
             <TabsList className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-[#ebf0f5] p-1">
               {[
